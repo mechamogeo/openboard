@@ -148,12 +148,8 @@ mkdir -p "${cli_link:h}"
 
 if [[ " $* " == *" --dmg "* ]]; then
   mkdir -p "$dist"
-  stage=$(mktemp -d)
-  cp -R "$app" "$stage/"
-  ln -s /Applications "$stage/Applications"
   dmg="$dist/$name-$version.dmg"
-  hdiutil create -quiet -volname "$name" -srcfolder "$stage" -ov -format UDZO "$dmg"
-  rm -rf "$stage"
+  "$here/tools/make_dmg.sh" "$app" "$dmg" "$name" "$scratch"
   echo "wrote ${dmg#$root/} ($(du -h "$dmg" | cut -f1))"
 fi
 
